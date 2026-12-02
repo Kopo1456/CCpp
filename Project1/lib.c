@@ -31,7 +31,59 @@ char xep_loai(float diem_tb)
 	}
 	return loai;
 }
+
 void tang_mot(int* x)
 {
 	*x = *x + 1;
+}
+
+int do_dai_chuoi(char* str)
+{
+	int len = 0;
+	while (*str != '\0')
+	{
+		len++;
+		str++;
+	}
+	return len;
+}
+
+void in_hoa(char* str)
+{
+	while (*str != '\0')
+	{
+		*str = *str - 32;
+		str++;
+	}
+}
+
+void tim_max_min(int* arr, int len, int* max, int* min)
+{
+	*max = arr[0];
+	*min = arr[0];
+	for (int i = 0; i < len; i++)
+	{
+		*max = *max > arr[i] ? *max : arr[i];
+		*min = *min < arr[i] ? *min : arr[i];
+	}
+}
+
+void boc_tach_email(char* email, char* username, char* domain)
+{
+	while (*email != '@')
+	{
+		*username = *email;
+		email++;
+		username++;
+	}
+	*username = '\0';
+	email++;
+
+	while (*email != '\0')
+	{
+		*domain = *email;
+		email++;
+		domain++;
+	}
+	*domain = '\0';
 }

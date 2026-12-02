@@ -1,18 +1,23 @@
 #include <stdio.h>
 #include <math.h>
+#include <ctype.h>
 #include "lib.h"
+
+void chuan_hoa_ten(char* str)
+{
+
+}
 
 void main()
 {	
-	in_duong_ke(10);
-	printf("bang diem\n");
-	in_duong_ke(10);
+	//bt10: cho mot chuoi chus dia chi email, tach lay phan truoc ky tu @
+	//va phan sau ky tu @, luu vao 2 mang khac nhau
+	char* email = "admin@binance.com";
+	char username[100] = { 0 };
+	char domain[100] = { 0 };
 
-	printf("diem trung binh ban 1: %.2f, xep loai: %c\n", tinh_diem_tb(8, 7, 7), xep_loai(tinh_diem_tb(8, 7, 7)));
-	printf("diem trung binh ban 2: %.2f\n", tinh_diem_tb(9, 6, 7));
-	printf("diem trung binh ban 3: %.2f\n", tinh_diem_tb(9, 6, 5));
-
-	int a = 5;
-	tang_mot(&a);
-	printf("bien a: %d\n", a);
+	boc_tach_email(email, username, domain);
+	printf("email goc: %s\n", email);
+	printf("username: %s\n", username);
+	printf("domain: %s\n", domain);
 }
