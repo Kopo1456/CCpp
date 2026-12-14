@@ -25,61 +25,71 @@ typedef struct
 	float diem_van;
 }hoc_sinh;
 
-struct phan_so nhan_phan_so(struct phan_so a, struct phan_so b)
-{
-	struct phan_so kq;
-	kq.tu_so = a.tu_so * b.tu_so;
-	kq.mau_so = a.mau_so * b.mau_so;
-	return kq;
-}
-
-void in_phan_so(struct phan_so a)
-{
-	printf("%d/%d\n", a.tu_so, a.mau_so);
-}
-
-struct phan_so tim_phan_so_lon_nhat(struct phan_so* arr, int n)
-{
-	float max = 1.00 * arr[0].tu_so / arr[0].mau_so;
-	struct phan_so phan_so_max = arr[0];
-	for (int i = 0; i < n; i++)
-	{
-		if (max < (1.00 * arr[i].tu_so / arr[i].mau_so))
-		{
-			max = 1.00 * arr[i].tu_so / arr[i].mau_so;
-			phan_so_max = arr[i];
-		}
-	}
-	return phan_so_max;
-}
-
 void in_thong_tin_hs(hoc_sinh hs)
 {
 	char* gt[] = { "Nam", "Nu" };
-	printf("Ten: %s, Tuoi: %d,gioi tinh: %s, diem toan: %.1f, diem van: %.1f\n"
+	printf("ten: %s, tuoi: %d,gioi tinh: %s, diem toan: %.1f, diem van: %.1f\n"
 		, hs.ten, hs.tuoi,gt[hs.gt], hs.diem_toan, hs.diem_van);
 }
 
+float tinh_diem_tbinh(hoc_sinh hs)
+{
+	float dtb = (hs.diem_toan + hs.diem_van) / 2;
+	return dtb;
+}
+
+hoc_sinh hs_gioi_toan_nhat(hoc_sinh* ds_hs)
+{
+	hoc_sinh gioi_toan_nhat = ds_hs[0];
+	int len = sizeof(ds_hs);
+	float max_toan = ds_hs[0].diem_toan;
+	for (int i = 0; i < len; i++)
+	{
+		if (max_toan < ds_hs[i].diem_toan)
+		{
+			max_toan = ds_hs[i].diem_toan;
+			gioi_toan_nhat = ds_hs[i];
+		}
+	}
+	return gioi_toan_nhat;
+}
+
+hoc_sinh hs_diem_tb_cao_nhat(hoc_sinh* ds_hs)
+{
+	hoc_sinh diem_tb_cao_nhat = ds_hs[0];
+	int len = sizeof(ds_hs);
+	float max_diem_tb = tinh_diem_tbinh(ds_hs[0]);
+	for (int i = 0; i < len; i++)
+	{
+		if (max_diem_tb < tinh_diem_tbinh(ds_hs[i]))
+		{
+			max_diem_tb = tinh_diem_tbinh(ds_hs[i]);
+			diem_tb_cao_nhat = ds_hs[i];
+		}
+	}
+	return diem_tb_cao_nhat;
+}
 void main()
 {
-	struct phan_so a = { 1, 2 };
-	struct phan_so b = { 3, 4 };
-
-	struct phan_so c = nhan_phan_so(a, b);
-	in_phan_so(c);
-
-	//viet ham tim phan so lon nhat trong mot mang phan so cho truoc
-	struct phan_so arr[] = {
-		{6, 10},
-		{8, 12},
-		{5, 9},
-		{4, 7},
-		{7, 11}
-	};
-
-	struct phan_so max = tim_phan_so_lon_nhat(arr, 5);
-	in_phan_so(max);
-
 	hoc_sinh hs1 = { "An", 16, NAM, 8.5, 7.5 };
+	hoc_sinh hs2 = { "Quan", 18, NAM, 9.0, 4.0 };
+	hoc_sinh hs3 = { "Quynh", 17, NU, 8.0, 7.5 };
 	in_thong_tin_hs(hs1);
+	//bt1: viet ham tinh va tra ra diem trung binh cua 1 hoc sinh(diem toan + diem van) / 2
+	//khai bao mang bao gom 5 phan tu hoc_sinh_t, khoi tao gia tri ban dau cho no
+
+	float dtb = tinh_diem_tbinh(hs1);
+	printf("diem trung binh cua hs1 la: %.1f\n", dtb);
+
+	//bt2 : viet ham tim hoc sinh gioi toan nhat va in thong tin hoc sinh do ra
+
+	hoc_sinh ds_hs[] = {hs1, hs2, hs3};
+	hoc_sinh gioi_toan_nhat = hs_gioi_toan_nhat(ds_hs);
+	printf("hoc sinh gioi toan nhat la: ");
+	in_thong_tin_hs(gioi_toan_nhat);
+
+	//bt3 : viet ham tim hoc sinh co diem trung binh cao nhat va in thong tin cua hoc sinh do ra
+	hoc_sinh diem_tb_cao_nhat = hs_diem_tb_cao_nhat(ds_hs);
+	printf("hoc sinh diem trung binh cao nhat la: ");
+	in_thong_tin_hs(diem_tb_cao_nhat);
 }
